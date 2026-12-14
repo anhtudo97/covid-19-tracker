@@ -33,7 +33,7 @@ export const Cards = ({
     {
       title: "Infected",
       value: confirmed.value,
-      description: "Number of active cases of COVID-19",
+      description: "Total confirmed cases of COVID-19",
       border: "border-b-[10px] border-b-blue-600/50",
     },
     {

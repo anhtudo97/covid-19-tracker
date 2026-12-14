@@ -66,4 +66,6 @@ npx shadcn@latest add <component>
 
 ## Data source
 
-Data is requested from `https://covid19.mathdro.id/api` (see `src/api/index.ts`). This is a third-party service, and it may be unavailable. When requests fail, the cards stay in their loading state.
+Data comes from [disease.sh](https://disease.sh) (`https://disease.sh/v3/covid-19`, no API key; see `src/api/index.ts`). This is a third-party service, and it may be unavailable. When requests fail, the cards stay in their loading state.
+
+The daily history behind the trend chart ends on 9 March 2023. The date shown on the cards is the time the API last refreshed, not the date the figures were reported.
