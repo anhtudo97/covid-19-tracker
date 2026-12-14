@@ -3,7 +3,6 @@ import { fetchDailyData } from "../../api";
 
 import { Line, Bar } from "react-chartjs-2";
 
-import styles from "./Chart.module.css";
 import { CovidData, DailyData } from "../../types";
 
 interface ChartProps {
@@ -72,7 +71,7 @@ export const Chart = ({
   ) : null;
 
   return (
-    <div className={styles.container}>
+    <div className="flex w-full justify-items-center md:w-[85%]">
       {country && country !== "global" ? barChart : lineChart}
     </div>
   );

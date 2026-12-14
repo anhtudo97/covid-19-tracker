@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
-import { NativeSelect, FormControl } from "@material-ui/core";
 
-import styles from "./CountryPicker.module.css";
-
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { fetchCountries } from "../../api";
 
 interface CountryPickerProps {
@@ -11,6 +15,7 @@ interface CountryPickerProps {
 
 export const CountryPicker = ({ handleCountryChange }: CountryPickerProps) => {
   const [fetchedCountries, setFetchedCountries] = useState<string[]>([]);
+
   useEffect(() => {
     const fetchAPI = async () => {
       setFetchedCountries((await fetchCountries()) ?? []);
@@ -20,18 +25,20 @@ export const CountryPicker = ({ handleCountryChange }: CountryPickerProps) => {
   }, [setFetchedCountries]);
 
   return (
-    <FormControl className={styles.formControl}>
-      <NativeSelect
-        defaultValue=""
-        onChange={(e) => handleCountryChange(e.target.value)}
-      >
-        <option value="global">Global</option>
-        {fetchedCountries.map((country, index) => (
-          <option value={country} key={index}>
-            {country}
-          </option>
-        ))}
-      </NativeSelect>
-    </FormControl>
+    <div className="mb-8 w-full max-w-xs">
+      <Select defaultValue="global" onValueChange={handleCountryChange}>
+        <SelectTrigger className="w-full">
+          <SelectValue placeholder="Global" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="global">Global</SelectItem>
+          {fetchedCountries.map((country) => (
+            <SelectItem value={country} key={country}>
+              {country}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   );
 };

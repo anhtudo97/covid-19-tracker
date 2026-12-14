@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 import { Cards, Chart, CountryPicker } from "./components";
-import styles from "./App.module.css";
 
 import { fetchData } from "./api";
 import { CovidData } from "./types";
@@ -28,8 +27,8 @@ const App = () => {
   };
 
   return (
-    <div className={styles.container}>
-      <img className={styles.image} src={image} alt="COVID-19" />
+    <div className="mx-[10%] flex flex-col items-center justify-center sm:mx-0">
+      <img className="mt-12 w-full max-w-[370px] object-cover" src={image} alt="COVID-19" />
       <Cards data={data} />
       <CountryPicker handleCountryChange={handleCountryChange} />
       <Chart data={data} country={country} />

@@ -4,14 +4,20 @@
   "private": true,
   "license": "MIT",
   "dependencies": {
-    "@material-ui/core": "^4.9.12",
     "axios": "^0.21.1",
     "chart.js": "^2.9.3",
+    "class-variance-authority": "^0.7.1",
     "classnames": "^2.2.6",
-    "react": "^16.13.1",
+    "clsx": "^2.1.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.91.0",
+    "radix-ui": "^1.8.4",
+    "react": "^18.3.1",
     "react-chartjs-2": "^2.9.0",
     "react-countup": "^4.3.3",
-    "react-dom": "^16.13.1"
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.4.0"
   },
   "scripts": {
     "start": "vite",
@@ -23,12 +29,15 @@
   "devDependencies": {
     "@commitlint/cli": "^8.3.5",
     "@commitlint/config-conventional": "^8.3.4",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/chart.js": "^2.9.41",
-    "@types/react": "^16.14.62",
-    "@types/react-dom": "^16.9.24",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "husky": "^4.2.5",
     "lint-staged": "^10.1.7",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.6.3",
     "vite": "^5.4.11"
   },
