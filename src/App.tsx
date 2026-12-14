@@ -1,10 +1,17 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
-import { Cards, Chart, CountryPicker } from "./components";
+import { Cards, CountryPicker } from "./components";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import { fetchData } from "./api";
 import { CovidData } from "./types";
 import image from "./images/image.png";
+
+// the charting library is large, so it loads after the rest of the page
+const Chart = lazy(async () => {
+  const { Chart } = await import("./components/Chart/Chart");
+  return { default: Chart };
+});
 
 const App = () => {
   const [data, setData] = useState<CovidData>({});
@@ -35,7 +42,9 @@ const App = () => {
       />
       <Cards data={data} />
       <CountryPicker handleCountryChange={handleCountryChange} />
-      <Chart country={country} />
+      <Suspense fallback={<Skeleton className="h-[28rem] w-full rounded-xl" />}>
+        <Chart country={country} />
+      </Suspense>
     </div>
   );
 };

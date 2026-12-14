@@ -1,5 +1,3 @@
-import axios from "axios";
-
 import { CovidData } from "../types";
 import {
   countriesSchema,
@@ -15,8 +13,10 @@ const isGlobal = (country?: string): country is undefined | "" | "global" =>
   !country || country === "global";
 
 const get = async (path: string): Promise<unknown> => {
-  const { data } = await axios.get<unknown>(`${url}${path}`);
-  return data;
+  const response = await fetch(`${url}${path}`);
+  // unlike axios, fetch does not reject on an HTTP error status
+  if (!response.ok) throw new Error(`${response.status} ${path}`);
+  return response.json();
 };
 
 export const fetchData = async (

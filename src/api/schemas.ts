@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const totalsSchema = z.object({
   cases: z.number(),
@@ -15,18 +15,21 @@ const toIsoDate = (key: string) => {
   return `20${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 };
 
-export const timelineSchema = z
-  .object({
-    cases: z.record(z.string().regex(/^\d{1,2}\/\d{1,2}\/\d{2}$/), z.number()),
+const dateKey = z.string().check(z.regex(/^\d{1,2}\/\d{1,2}\/\d{2}$/));
+
+export const timelineSchema = z.pipe(
+  z.object({
+    cases: z.record(dateKey, z.number()),
     deaths: z.record(z.string(), z.number()),
-  })
-  .transform(({ cases, deaths }) =>
+  }),
+  z.transform(({ cases, deaths }) =>
     Object.entries(cases).map(([key, confirmed]) => ({
       date: toIsoDate(key),
       confirmed,
       deaths: deaths[key] ?? 0,
     })),
-  );
+  ),
+);
 
 export const countryHistorySchema = z.object({ timeline: timelineSchema });
 
