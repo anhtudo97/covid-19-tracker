@@ -1,55 +1,54 @@
 import axios from "axios";
-import { CovidData, DailyData } from "../types";
+
+import { CovidData } from "../types";
+import {
+  countriesSchema,
+  countryHistorySchema,
+  DailyData,
+  timelineSchema,
+  totalsSchema,
+} from "./schemas";
 
 const url = "https://disease.sh/v3/covid-19";
 
-interface Totals {
-  cases: number;
-  recovered: number;
-  deaths: number;
-  updated: number;
-}
+const isGlobal = (country?: string): country is undefined | "" | "global" =>
+  !country || country === "global";
 
-interface Country {
-  country: string;
-}
-
-interface Historical {
-  cases: Record<string, number>;
-  deaths: Record<string, number>;
-}
+const get = async (path: string): Promise<unknown> => {
+  const { data } = await axios.get<unknown>(`${url}${path}`);
+  return data;
+};
 
 export const fetchData = async (
   country?: string,
 ): Promise<CovidData | undefined> => {
-  const path =
-    !country || country === "global"
-      ? "/all"
-      : `/countries/${encodeURIComponent(country)}`;
+  const path = isGlobal(country)
+    ? "/all"
+    : `/countries/${encodeURIComponent(country)}`;
 
   try {
-    const { data } = await axios.get<Totals>(`${url}${path}`);
+    const totals = totalsSchema.parse(await get(path));
     return {
-      confirmed: { value: data.cases },
-      recovered: { value: data.recovered },
-      deaths: { value: data.deaths },
-      lastUpdate: new Date(data.updated).toISOString(),
+      confirmed: { value: totals.cases },
+      recovered: { value: totals.recovered },
+      deaths: { value: totals.deaths },
+      lastUpdate: new Date(totals.updated).toISOString(),
     };
   } catch (error) {
     console.log(error);
   }
 };
 
-export const fetchDailyData = async (): Promise<DailyData[] | undefined> => {
+export const fetchDailyData = async (
+  country?: string,
+): Promise<DailyData[] | undefined> => {
   try {
-    const { data } = await axios.get<Historical>(
-      `${url}/historical/all?lastdays=all`,
-    );
-    return Object.keys(data.cases).map((date) => ({
-      date,
-      confirmed: data.cases[date],
-      deaths: data.deaths[date],
-    }));
+    if (isGlobal(country)) {
+      return timelineSchema.parse(await get("/historical/all?lastdays=all"));
+    }
+
+    const path = `/historical/${encodeURIComponent(country)}?lastdays=all`;
+    return countryHistorySchema.parse(await get(path)).timeline;
   } catch (error) {
     console.log(error);
   }
@@ -57,8 +56,8 @@ export const fetchDailyData = async (): Promise<DailyData[] | undefined> => {
 
 export const fetchCountries = async (): Promise<string[] | undefined> => {
   try {
-    const { data } = await axios.get<Country[]>(`${url}/countries`);
-    return data.map(({ country }) => country);
+    const countries = countriesSchema.parse(await get("/countries"));
+    return countries.map(({ country }) => country);
   } catch (error) {
     console.log(error);
   }

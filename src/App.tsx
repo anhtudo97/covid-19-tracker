@@ -27,7 +27,7 @@ const App = () => {
   };
 
   return (
-    <div className="mx-[10%] flex flex-col items-center justify-center sm:mx-0">
+    <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-12">
       <img
         className="mt-12 w-full max-w-[370px] object-cover"
         src={image}
@@ -35,7 +35,7 @@ const App = () => {
       />
       <Cards data={data} />
       <CountryPicker handleCountryChange={handleCountryChange} />
-      <Chart data={data} country={country} />
+      <Chart country={country} />
     </div>
   );
 };

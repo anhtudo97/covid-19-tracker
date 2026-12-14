@@ -7,7 +7,8 @@ A single-page dashboard showing confirmed, recovered and death counts, globally 
 - React 18 and TypeScript
 - Vite
 - Tailwind CSS v4 and [shadcn/ui](https://ui.shadcn.com)
-- Chart.js (via `react-chartjs-2`) and `react-countup`
+- Recharts (through the shadcn/ui chart component) and `react-countup`
+- zod for validating API responses
 - oxlint (type-aware) and oxfmt
 - husky, lint-staged and commitlint
 
@@ -67,5 +68,7 @@ npx shadcn@latest add <component>
 ## Data source
 
 Data comes from [disease.sh](https://disease.sh) (`https://disease.sh/v3/covid-19`, no API key; see `src/api/index.ts`). This is a third-party service, and it may be unavailable. When requests fail, the cards stay in their loading state.
+
+Responses are validated with the schemas in `src/api/schemas.ts`.
 
 The daily history behind the trend chart ends on 9 March 2023. The date shown on the cards is the time the API last refreshed, not the date the figures were reported.

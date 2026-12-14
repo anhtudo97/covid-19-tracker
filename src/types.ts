@@ -9,9 +9,3 @@ export interface CovidData {
   deaths?: Stat;
   lastUpdate?: string;
 }
-
-export interface DailyData {
-  confirmed: number;
-  deaths: number;
-  date: string;
-}
