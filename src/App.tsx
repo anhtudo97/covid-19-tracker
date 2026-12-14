@@ -1,4 +1,4 @@
-import { Component } from "react";
+import { useEffect, useState } from "react";
 
 import { Cards, Chart, CountryPicker } from "./components";
 import styles from "./App.module.css";
@@ -6,35 +6,35 @@ import styles from "./App.module.css";
 import { fetchData } from "./api";
 import { CovidData } from "./types";
 import image from "./images/image.png";
-interface AppState {
-  data: CovidData;
-  country: string;
-}
 
-export default class App extends Component<{}, AppState> {
-  state: AppState = {
-    data: {},
-    country: "",
-  };
-  async componentDidMount() {
-    const fetchedData = await fetchData();
-    this.setState({ data: fetchedData ?? {} });
-  }
-  handleCountryChange = async (country: string) => {
+const App = () => {
+  const [data, setData] = useState<CovidData>({});
+  const [country, setCountry] = useState("");
+
+  useEffect(() => {
+    const fetchAPI = async () => {
+      setData((await fetchData()) ?? {});
+    };
+
+    fetchAPI();
+  }, []);
+
+  const handleCountryChange = async (country: string) => {
     // fetch data
-    const data = await fetchData(country);
+    const fetchedData = await fetchData(country);
     // set the state
-    this.setState({ data: data ?? {}, country });
+    setData(fetchedData ?? {});
+    setCountry(country);
   };
-  render() {
-    const { data, country } = this.state;
-    return (
-      <div className={styles.container}>
-        <img className={styles.image} src={image} alt="COVID-19" />
-        <Cards data={data} />
-        <CountryPicker handleCountryChange={this.handleCountryChange} />
-        <Chart data={data} country={country} />
-      </div>
-    );
-  }
-}
+
+  return (
+    <div className={styles.container}>
+      <img className={styles.image} src={image} alt="COVID-19" />
+      <Cards data={data} />
+      <CountryPicker handleCountryChange={handleCountryChange} />
+      <Chart data={data} country={country} />
+    </div>
+  );
+};
+
+export default App;
