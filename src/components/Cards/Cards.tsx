@@ -1,14 +1,18 @@
-import React from "react";
 import { Card, CardContent, Typography, Grid } from "@material-ui/core";
 import CountUp from "react-countup";
 import styles from "./Cards.module.css";
 import cx from "classnames";
+import { CovidData } from "../../types";
+
+interface CardsProps {
+  data: CovidData;
+}
 
 export const Cards = ({
   data: { confirmed, recovered, deaths, lastUpdate },
-}) => {
-  if (!confirmed) {
-    return "Loading ... ";
+}: CardsProps) => {
+  if (!confirmed || !recovered || !deaths) {
+    return <>Loading ... </>;
   }
   return (
     <div className={styles.container}>
@@ -33,7 +37,7 @@ export const Cards = ({
               />
             </Typography>
             <Typography color="textSecondary">
-              {new Date(lastUpdate).toDateString()}
+              {new Date(lastUpdate ?? "").toDateString()}
             </Typography>
             <Typography variant="body2">
               Number of active cases of COVID-19
@@ -60,7 +64,7 @@ export const Cards = ({
               />
             </Typography>
             <Typography color="textSecondary">
-              {new Date(lastUpdate).toDateString()}
+              {new Date(lastUpdate ?? "").toDateString()}
             </Typography>
             <Typography variant="body2">
               Number of recoveries from COVID-19
@@ -87,7 +91,7 @@ export const Cards = ({
               />
             </Typography>
             <Typography color="textSecondary">
-              {new Date(lastUpdate).toDateString()}
+              {new Date(lastUpdate ?? "").toDateString()}
             </Typography>
             <Typography variant="body2">
               Number of deaths caused by COVID-19

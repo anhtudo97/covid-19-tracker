@@ -1,15 +1,19 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { NativeSelect, FormControl } from "@material-ui/core";
 
 import styles from "./CountryPicker.module.css";
 
 import { fetchCountries } from "../../api";
 
-export const CountryPicker = ({ handleCountryChange }) => {
-  const [fetchedCountries, setFetchedCountries] = useState([]);
+interface CountryPickerProps {
+  handleCountryChange: (country: string) => void;
+}
+
+export const CountryPicker = ({ handleCountryChange }: CountryPickerProps) => {
+  const [fetchedCountries, setFetchedCountries] = useState<string[]>([]);
   useEffect(() => {
     const fetchAPI = async () => {
-      setFetchedCountries(await fetchCountries());
+      setFetchedCountries((await fetchCountries()) ?? []);
     };
 
     fetchAPI();

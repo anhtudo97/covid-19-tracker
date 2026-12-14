@@ -1,16 +1,25 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { fetchDailyData } from "../../api";
 
 import { Line, Bar } from "react-chartjs-2";
 
 import styles from "./Chart.module.css";
+import { CovidData, DailyData } from "../../types";
 
-export const Chart = ({ data: { confirmed, recovered, deaths }, country }) => {
-  const [dailyData, setDailyData] = useState([]);
+interface ChartProps {
+  data: CovidData;
+  country: string;
+}
+
+export const Chart = ({
+  data: { confirmed, recovered, deaths },
+  country,
+}: ChartProps) => {
+  const [dailyData, setDailyData] = useState<DailyData[]>([]);
 
   useEffect(() => {
     const fetchAPI = async () => {
-      setDailyData(await fetchDailyData());
+      setDailyData((await fetchDailyData()) ?? []);
     };
 
     fetchAPI();
@@ -39,7 +48,7 @@ export const Chart = ({ data: { confirmed, recovered, deaths }, country }) => {
     />
   ) : null;
 
-  const barChart = confirmed ? (
+  const barChart = confirmed && recovered && deaths ? (
     <Bar
       data={{
         labels: ["Infected", "Recovered", "Deaths"],
@@ -55,7 +64,7 @@ export const Chart = ({ data: { confirmed, recovered, deaths }, country }) => {
           },
         ],
       }}
-      opitons={{
+      options={{
         legend: { display: false },
         title: { display: true, text: `Current state in ${country}` },
       }}

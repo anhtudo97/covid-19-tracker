@@ -1,8 +1,11 @@
 import axios from "axios";
+import { CovidData, DailyData } from "../types";
 
 const url = "https://covid19.mathdro.id/api";
 
-export const fetchData = async (country) => {
+export const fetchData = async (
+  country?: string
+): Promise<CovidData | undefined> => {
   let changeableUrl = url;
 
   if (country) {
@@ -25,10 +28,10 @@ export const fetchData = async (country) => {
   }
 };
 
-export const fetchDailyData = async () => {
+export const fetchDailyData = async (): Promise<DailyData[] | undefined> => {
   try {
     const { data } = await axios.get(`${url}/daily`);
-    const modifiedData = data.map((dailyData) => ({
+    const modifiedData = data.map((dailyData: any) => ({
       confirmed: dailyData.confirmed.total,
       deaths: dailyData.deaths.total,
       date: dailyData.reportDate,
@@ -39,12 +42,12 @@ export const fetchDailyData = async () => {
   }
 };
 
-export const fetchCountries = async () => {
+export const fetchCountries = async (): Promise<string[] | undefined> => {
   try {
     const {
       data: { countries },
     } = await axios.get(`${url}/countries`);
-    return countries.map((country) => country.name);
+    return countries.map((country: { name: string }) => country.name);
   } catch (error) {
     console.log(error);
   }
