@@ -4,7 +4,7 @@ import { CovidData, DailyData } from "../types";
 const url = "https://covid19.mathdro.id/api";
 
 export const fetchData = async (
-  country?: string
+  country?: string,
 ): Promise<CovidData | undefined> => {
   let changeableUrl = url;
 

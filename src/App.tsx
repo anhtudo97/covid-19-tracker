@@ -15,7 +15,7 @@ const App = () => {
       setData((await fetchData()) ?? {});
     };
 
-    fetchAPI();
+    void fetchAPI();
   }, []);
 
   const handleCountryChange = async (country: string) => {
@@ -28,7 +28,11 @@ const App = () => {
 
   return (
     <div className="mx-[10%] flex flex-col items-center justify-center sm:mx-0">
-      <img className="mt-12 w-full max-w-[370px] object-cover" src={image} alt="COVID-19" />
+      <img
+        className="mt-12 w-full max-w-[370px] object-cover"
+        src={image}
+        alt="COVID-19"
+      />
       <Cards data={data} />
       <CountryPicker handleCountryChange={handleCountryChange} />
       <Chart data={data} country={country} />

@@ -21,7 +21,7 @@ export const CountryPicker = ({ handleCountryChange }: CountryPickerProps) => {
       setFetchedCountries((await fetchCountries()) ?? []);
     };
 
-    fetchAPI();
+    void fetchAPI();
   }, [setFetchedCountries]);
 
   return (
