@@ -1,68 +1,69 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# COVID-19 Tracker
 
-## Available Scripts
+A single-page dashboard showing confirmed, recovered and death counts, globally or per country, with a daily trend chart.
 
-In the project directory, you can run:
+## Tech stack
 
-### `yarn start`
+- React 18 and TypeScript
+- Vite
+- Tailwind CSS v4 and [shadcn/ui](https://ui.shadcn.com)
+- Chart.js (via `react-chartjs-2`) and `react-countup`
+- oxlint (type-aware) and oxfmt
+- husky, lint-staged and commitlint
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Requirements
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+- Node.js 22.22.1 or later
+- Yarn 1.x (`corepack enable`)
 
-### `yarn test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+yarn install
+yarn dev
+```
 
-### `yarn build`
+The app runs at [http://localhost:3000](http://localhost:3000).
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Scripts
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+| Command             | Description                                            |
+| ------------------- | ------------------------------------------------------ |
+| `yarn dev`          | Start the development server (`yarn start` also works) |
+| `yarn build`        | Type-check, then build for production into `build/`    |
+| `yarn preview`      | Serve the production build locally                     |
+| `yarn typecheck`    | Run the TypeScript compiler without emitting files     |
+| `yarn lint`         | Lint and type-check with oxlint                        |
+| `yarn lint:fix`     | Same, applying automatic fixes                         |
+| `yarn format`       | Format files with oxfmt                                |
+| `yarn format:check` | Check formatting without writing                       |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project structure
 
-### `yarn eject`
+```
+src/
+  api/            data fetching
+  components/     Cards, Chart, CountryPicker
+  components/ui/  shadcn/ui components
+  lib/            shared helpers
+  App.tsx         root component
+  main.tsx        entry point
+  types.ts        shared types
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+`@/` is an alias for `src/`.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+To add a shadcn/ui component:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npx shadcn@latest add <component>
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Git hooks and commit messages
 
-## Learn More
+- `pre-commit` formats and lints staged files, then runs `yarn lint` on the whole project.
+- `commit-msg` enforces [Conventional Commits](https://www.conventionalcommits.org), for example `feat: add country search` or `fix: handle API errors`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Data source
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Data is requested from `https://covid19.mathdro.id/api` (see `src/api/index.ts`). This is a third-party service, and it may be unavailable. When requests fail, the cards stay in their loading state.
